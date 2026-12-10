@@ -18,7 +18,7 @@ function AdminShellContent({ children }: { children: React.ReactNode }) {
                     {children}
                 </main>
                 <footer className="px-6 pb-6 pt-2 text-center text-[11px]" style={{ color: "var(--admin-muted)" }}>
-                    © {new Date().getFullYear()} GYMFIT Fitness Club · Admin Control Center
+                    © 2026 GYMFIT Fitness Club · Admin Control Center
                 </footer>
             </div>
         </div>

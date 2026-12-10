@@ -5,16 +5,21 @@ import { useState, type ReactNode } from "react";
 import MemberSidebar from "./MemberSidebar";
 import MemberHeader from "./MemberHeader";
 import { MemberThemeProvider } from "@/context/member/MemberThemeProvider";
+import { Suspense } from "react";
 
 function MemberShellContent({ children }: { children: ReactNode }) {
     const [sidebarOpen, setSidebarOpen] = useState(false);
 
     return (
         <div className="min-h-screen" style={{ background: "var(--member-bg)" }}>
-            <MemberSidebar
-                open={sidebarOpen}
-                onClose={() => setSidebarOpen(false)}
-            />
+            <Suspense
+                fallback={<div className="w-[270px] min-h-screen" />}
+            >
+                <MemberSidebar
+                    open={sidebarOpen}
+                    onClose={() => setSidebarOpen(false)}
+                />
+            </Suspense>
 
             <div className="min-h-screen lg:pl-[270px]">
                 <MemberHeader onMenuClick={() => setSidebarOpen(true)} />

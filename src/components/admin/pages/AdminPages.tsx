@@ -16,6 +16,7 @@ import {
 import { getDatabase, saveDatabase } from "@/lib/storage/database";
 import { STORAGE_KEYS } from "@/lib/storage/keys";
 import type { GymDatabase } from "@/data/types";
+import { Suspense } from "react";
 
 type Row = Record<string, unknown>;
 
@@ -611,7 +612,7 @@ function EntityManager({
     );
 }
 
-export default function AdminPages() {
+function AdminPagesContent() {
     const pathname = usePathname();
     const section = pathname.split("/").filter(Boolean)[1] ?? "";
     const [db, setDb] = useState<GymDatabase | null>(null);
@@ -816,5 +817,19 @@ export default function AdminPages() {
             <p className="mt-2 text-sm" style={{ color: "var(--admin-muted)" }}>This section is not available.</p>
             <Link href="/admin" className="mt-5 inline-flex rounded-xl bg-blue-600 px-4 py-3 text-xs font-bold text-white">Back to dashboard</Link>
         </div>
+    );
+}
+
+export default function AdminPages() {
+    return (
+        <Suspense
+            fallback={
+                <div className="flex min-h-[60vh] items-center justify-center">
+                    <div className="h-10 w-10 animate-spin rounded-full border-4 border-blue-500 border-t-transparent" />
+                </div>
+            }
+        >
+            <AdminPagesContent />
+        </Suspense>
     );
 }

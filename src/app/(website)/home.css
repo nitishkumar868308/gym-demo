@@ -1,0 +1,2567 @@
+/* =========================================
+   GYMFIT PREMIUM HOMEPAGE DESIGN
+   Charcoal / Electric Lime / Warm Ivory
+========================================= */
+
+.gym-home {
+    --lime: #d8ff62;
+    --lime-dark: #b9e83e;
+    --ink: #101510;
+    --ink-soft: #1b241c;
+    --cream: #f3f0e7;
+    --white: #ffffff;
+    --muted: #8d978b;
+    --line: rgba(255, 255, 255, .12);
+    --dark-line: rgba(16, 21, 16, .12);
+
+    background: var(--cream);
+    color: var(--ink);
+    overflow: hidden;
+}
+
+.gym-home * {
+    box-sizing: border-box;
+}
+
+.gym-home a {
+    text-decoration: none;
+}
+
+.gym-home img {
+    display: block;
+    max-width: 100%;
+}
+
+.gym-home .section-padding {
+    padding: 115px 0;
+}
+
+.gym-home .gym-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #71804d;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.gym-home .gym-eyebrow::before {
+    content: "";
+    width: 25px;
+    height: 2px;
+    background: var(--lime-dark);
+}
+
+.gym-home .gym-section-heading {
+    max-width: 720px;
+    margin-bottom: 48px;
+}
+
+.gym-home .gym-section-heading h2 {
+    margin: 16px 0;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: .99;
+    font-weight: 950;
+    letter-spacing: -3px;
+}
+
+.gym-home .gym-section-heading p {
+    max-width: 530px;
+    color: #737b70;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.gym-home .gym-section-heading.light {
+    color: white;
+}
+
+.gym-home .gym-section-heading.light .gym-eyebrow {
+    color: var(--lime);
+}
+
+.gym-home .gym-section-heading.light p {
+    color: #a6afa3;
+}
+
+/* =========================================
+   IMAGE HANDLING
+========================================= */
+
+.gym-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #252d25;
+}
+
+.gym-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.gym-image-fallback {
+    width: 100%;
+    height: 100%;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--lime);
+    background:
+        radial-gradient(circle at 50% 30%, #34402d, transparent 55%),
+        #101510;
+}
+
+.gym-image-fallback span {
+    font-size: 38px;
+    font-weight: 950;
+    letter-spacing: -2px;
+}
+
+.gym-image-fallback strong {
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.gym-hero-image-wrapper {
+    position: absolute;
+    inset: 0;
+}
+
+.gym-hero-main-image {
+    object-position: center 35%;
+}
+
+.gym-intro-image-wrapper {
+    position: absolute;
+    inset: 0;
+}
+
+.gym-intro-main-image {
+    object-position: center;
+}
+
+.gym-facility-image-wrapper {
+    position: absolute;
+    inset: 0;
+}
+
+.gym-facility-main-image {
+    transition: transform .9s cubic-bezier(.2, .7, .2, 1);
+}
+
+.gym-trainer-image-wrapper {
+    position: absolute;
+    inset: 0;
+}
+
+.gym-trainer-main-image {
+    object-position: center 25%;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.gym-home .gym-button {
+    min-height: 56px;
+    padding: 0 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    font-size: 12px;
+    font-weight: 850;
+    letter-spacing: .5px;
+    transition: .3s ease;
+}
+
+.gym-home .gym-button-primary {
+    color: var(--ink);
+    background: var(--lime);
+}
+
+.gym-home .gym-button-primary:hover {
+    background: white;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(216, 255, 98, .18);
+}
+
+.gym-home .gym-button-outline {
+    color: white;
+    border: 1px solid rgba(255, 255, 255, .32);
+    background: rgba(255, 255, 255, .04);
+}
+
+.gym-home .gym-button-outline:hover {
+    color: var(--ink);
+    background: white;
+    transform: translateY(-4px);
+}
+
+.gym-home .gym-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 900;
+    transition: .3s ease;
+}
+
+.gym-home .gym-text-link:hover {
+    color: #829d36;
+    gap: 16px;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.gym-hero {
+    position: relative;
+    min-height: 750px;
+    padding: 105px 0 115px;
+    color: white;
+    background:
+        radial-gradient(ellipse at 78% 40%, rgba(130, 160, 77, .17), transparent 37%),
+        radial-gradient(ellipse at 8% 90%, rgba(216, 255, 98, .08), transparent 35%),
+        #101510;
+}
+
+.gym-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .14;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+    background-size: 65px 65px;
+    mask-image: linear-gradient(to right, black, transparent 85%);
+}
+
+.gym-hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 75px;
+}
+
+.gym-hero-content {
+    padding: 30px 0;
+}
+
+.gym-hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px;
+    border: 1px solid rgba(216, 255, 98, .23);
+    border-radius: 50px;
+    color: var(--lime);
+    background: rgba(216, 255, 98, .055);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2px;
+}
+
+.gym-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 15px var(--lime);
+    animation: gymPulse 1.8s infinite;
+}
+
+.gym-hero h1 {
+    margin: 30px 0 24px;
+    font-size: clamp(58px, 7vw, 104px);
+    line-height: .89;
+    font-weight: 1000;
+    letter-spacing: -7px;
+}
+
+.gym-hero h1 span {
+    color: var(--lime);
+    text-shadow: 0 0 45px rgba(216, 255, 98, .14);
+}
+
+.gym-hero-description {
+    max-width: 490px;
+    color: #aab3a7;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.gym-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 34px;
+}
+
+.gym-hero-proof {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 55px;
+}
+
+.gym-proof-avatars {
+    display: flex;
+    padding-left: 5px;
+}
+
+.gym-proof-avatars span {
+    width: 37px;
+    height: 37px;
+    margin-left: -5px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    color: var(--ink);
+    background: var(--lime);
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.gym-proof-avatars span:nth-child(2) {
+    background: #e4b08b;
+}
+
+.gym-proof-avatars span:nth-child(3) {
+    background: #d5d6ce;
+}
+
+.gym-proof-avatars span:nth-child(4) {
+    color: white;
+    background: #343e32;
+}
+
+.gym-hero-proof strong,
+.gym-hero-proof small {
+    display: block;
+}
+
+.gym-hero-proof strong {
+    font-size: 12px;
+}
+
+.gym-hero-proof small {
+    margin-top: 5px;
+    color: #879183;
+    font-size: 11px;
+}
+
+/* Hero image and floating details */
+
+.gym-hero-visual {
+    position: relative;
+    min-width: 0;
+    height: 550px;
+    isolation: isolate;
+}
+
+.gym-hero-image-frame {
+    position: absolute;
+    inset: 0 20px 0 0;
+    overflow: hidden;
+    border-radius: 4px 110px 4px 4px;
+    border: 1px solid rgba(216, 255, 98, .22);
+    background: #273127;
+    box-shadow: 0 35px 100px rgba(0, 0, 0, .4);
+}
+
+.gym-hero-image-frame img {
+    transition: transform 1.2s ease;
+}
+
+.gym-hero-visual:hover .gym-hero-image-frame img {
+    transform: scale(1.045);
+}
+
+.gym-image-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(0deg, rgba(10, 15, 10, .48), transparent 55%);
+}
+
+.gym-hero-floating-card {
+    position: absolute;
+    z-index: 3;
+    left: -48px;
+    bottom: 58px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 23px;
+    color: var(--ink);
+    background: var(--lime);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .25);
+    animation: gymFloat 4s ease-in-out infinite;
+}
+
+.gym-floating-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(16, 21, 16, .2);
+    border-radius: 50%;
+}
+
+.gym-hero-floating-card strong,
+.gym-hero-floating-card small {
+    display: block;
+}
+
+.gym-hero-floating-card strong {
+    font-size: 14px;
+    font-weight: 950;
+}
+
+.gym-hero-floating-card small {
+    margin-top: 4px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.gym-hero-vertical-text {
+    position: absolute;
+    top: 15px;
+    right: -24px;
+    writing-mode: vertical-rl;
+    color: #a8b09e;
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+.gym-hero-number {
+    position: absolute;
+    right: 35px;
+    bottom: -32px;
+    color: var(--lime);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.gym-hero-bottom {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+}
+
+.gym-hero-bottom-inner {
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.gym-hero-bottom span {
+    color: #9aa394;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   INTRO
+========================================= */
+
+.gym-intro {
+    background: var(--cream);
+}
+
+.gym-intro-grid {
+    display: grid;
+    grid-template-columns: .95fr 1fr;
+    align-items: center;
+    gap: 100px;
+}
+
+.gym-intro-visual {
+    position: relative;
+    min-height: 520px;
+}
+
+.gym-intro-visual>.gym-image-wrapper {
+    position: absolute;
+    inset: 0 45px 30px 0;
+    border-radius: 3px 3px 100px 3px;
+    box-shadow: 20px 20px 0 #dfe5d2;
+}
+
+.gym-intro-badge {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    width: 145px;
+    height: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    background: var(--lime);
+    transform: rotate(4deg);
+}
+
+.gym-intro-badge strong {
+    font-size: 42px;
+    font-weight: 950;
+}
+
+.gym-intro-badge span {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.gym-intro-content h2 {
+    margin: 20px 0;
+    font-size: clamp(42px, 5vw, 65px);
+    line-height: .98;
+    font-weight: 950;
+    letter-spacing: -3px;
+}
+
+.gym-intro-content h2 span {
+    color: #8ba63e;
+}
+
+.gym-intro-content>p {
+    color: #727b70;
+    font-size: 15px;
+    line-height: 1.95;
+}
+
+.gym-intro-points {
+    display: grid;
+    gap: 16px;
+    margin: 30px 0;
+}
+
+.gym-intro-points div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.gym-intro-points svg {
+    color: #849d3d;
+}
+
+/* =========================================
+   WHY CHOOSE US
+========================================= */
+
+.gym-reasons {
+    background: #e9ecdf;
+}
+
+.gym-reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.gym-reason-card {
+    position: relative;
+    min-height: 260px;
+    padding: 30px 25px;
+    border: 1px solid rgba(16, 21, 16, .08);
+    background: #f8f8f2;
+    transition: transform .4s ease, box-shadow .4s ease, background .4s ease;
+}
+
+.gym-reason-card:hover {
+    transform: translateY(-9px);
+    background: white;
+    box-shadow: 0 22px 50px rgba(16, 21, 16, .09);
+}
+
+.gym-reason-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    background: var(--lime);
+}
+
+.gym-card-number {
+    position: absolute;
+    top: 32px;
+    right: 25px;
+    color: #aeb5a6;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.gym-reason-card h3 {
+    margin: 27px 0 12px;
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.gym-reason-card p {
+    color: #778073;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   PROGRAMS
+========================================= */
+
+.gym-programs {
+    background: #f8f7f0;
+}
+
+.gym-section-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.gym-program-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gym-program-card {
+    position: relative;
+    min-height: 245px;
+    padding: 30px;
+    overflow: hidden;
+    border: 1px solid var(--dark-line);
+    color: var(--ink);
+    background: #fff;
+    transition: .4s ease;
+}
+
+.gym-program-card::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    bottom: -100px;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: var(--lime);
+    opacity: 0;
+    transition: .5s ease;
+}
+
+.gym-program-card:hover {
+    color: white;
+    background: var(--ink);
+    transform: translateY(-7px);
+    border-color: var(--ink);
+}
+
+.gym-program-card:hover::after {
+    opacity: .12;
+    transform: scale(1.5);
+}
+
+.gym-program-number {
+    position: absolute;
+    top: 28px;
+    right: 28px;
+    color: #a8b09f;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.gym-program-icon {
+    width: 53px;
+    height: 53px;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    background: var(--lime);
+}
+
+.gym-program-card h3 {
+    position: relative;
+    z-index: 1;
+    margin: 28px 0 9px;
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.gym-program-card p {
+    position: relative;
+    z-index: 1;
+    max-width: 270px;
+    color: #858d80;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.gym-program-arrow {
+    position: absolute;
+    right: 27px;
+    bottom: 27px;
+    z-index: 2;
+    color: #8da84b;
+    transition: .3s ease;
+}
+
+.gym-program-card:hover .gym-program-arrow {
+    color: var(--lime);
+    transform: translate(4px, -4px);
+}
+
+/* =========================================
+   MEMBERSHIP
+========================================= */
+
+.gym-membership {
+    color: white;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(216, 255, 98, .1), transparent 35%),
+        #101510;
+}
+
+.gym-membership .gym-section-heading h2 {
+    color: white;
+}
+
+.gym-membership .gym-section-heading p {
+    color: #a1aa9d;
+}
+
+.gym-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: stretch;
+    gap: 17px;
+}
+
+.gym-plan-card {
+    position: relative;
+    padding: 32px 25px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: #192019;
+    transition: .4s ease;
+}
+
+.gym-plan-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(216, 255, 98, .5);
+}
+
+.gym-plan-card.featured {
+    border: 1px solid var(--lime);
+    background: linear-gradient(160deg, #293322, #192019 65%);
+    box-shadow: 0 20px 55px rgba(216, 255, 98, .08);
+}
+
+.gym-popular-label {
+    position: absolute;
+    top: -13px;
+    left: 20px;
+    padding: 8px 12px;
+    color: var(--ink);
+    background: var(--lime);
+    font-size: 9px;
+    font-weight: 950;
+    letter-spacing: 1px;
+}
+
+.gym-plan-name {
+    color: var(--lime);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.gym-plan-description {
+    min-height: 48px;
+    margin: 13px 0;
+    color: #a0a99d;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.gym-plan-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 7px;
+}
+
+.gym-plan-price strong {
+    color: white;
+    font-size: clamp(27px, 3vw, 36px);
+    font-weight: 950;
+    letter-spacing: -1px;
+}
+
+.gym-plan-price span {
+    color: #9da697;
+    font-size: 11px;
+}
+
+.gym-plan-divider {
+    height: 1px;
+    margin: 25px 0;
+    background: rgba(255, 255, 255, .12);
+}
+
+.gym-plan-features {
+    display: grid;
+    gap: 15px;
+    min-height: 145px;
+}
+
+.gym-plan-features div {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: #d0d6cb;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.gym-plan-features svg {
+    flex-shrink: 0;
+    color: var(--lime);
+}
+
+.gym-plan-button {
+    min-height: 49px;
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid rgba(255, 255, 255, .25);
+    color: white;
+    font-size: 10px;
+    font-weight: 900;
+    transition: .3s ease;
+}
+
+.gym-plan-button:hover,
+.gym-plan-button.primary {
+    color: var(--ink);
+    border-color: var(--lime);
+    background: var(--lime);
+}
+
+.gym-empty-plans {
+    padding: 55px 20px;
+    text-align: center;
+    border: 1px dashed rgba(255, 255, 255, .2);
+}
+
+.gym-empty-plans svg {
+    color: var(--lime);
+}
+
+.gym-empty-plans h3 {
+    margin: 18px 0 10px;
+    font-size: 22px;
+}
+
+.gym-empty-plans p {
+    margin-bottom: 20px;
+    color: #a0aa9b;
+}
+
+/* =========================================
+   TRAINERS
+========================================= */
+
+.gym-trainers {
+    background: var(--cream);
+}
+
+.gym-trainer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.gym-trainer-card {
+    min-width: 0;
+}
+
+.gym-trainer-image {
+    position: relative;
+    height: 410px;
+    overflow: hidden;
+    background: #dfe3d8;
+}
+
+.gym-trainer-image>.gym-image-wrapper {
+    position: absolute;
+    inset: 0;
+}
+
+.gym-trainer-image>span {
+    position: absolute;
+    right: 18px;
+    bottom: 17px;
+    z-index: 2;
+    color: white;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.gym-trainer-card:hover .gym-trainer-main-image {
+    transform: scale(1.06);
+}
+
+.gym-trainer-placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #82936e;
+    background: #e1e6d9;
+}
+
+.gym-trainer-info {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--dark-line);
+}
+
+.gym-trainer-info h3 {
+    font-size: 21px;
+    font-weight: 950;
+}
+
+.gym-trainer-info p {
+    margin-top: 7px;
+    color: #798272;
+    font-size: 12px;
+}
+
+.gym-trainer-empty {
+    padding: 45px;
+    text-align: center;
+    border: 1px dashed var(--dark-line);
+}
+
+.gym-trainer-empty svg {
+    margin: 0 auto 15px;
+    color: #839d45;
+}
+
+.gym-trainer-empty p {
+    color: #798272;
+}
+
+/* =========================================
+   FACILITIES
+========================================= */
+
+.gym-facilities {
+    color: white;
+    background: #101510;
+}
+
+.gym-facilities .gym-section-heading h2 {
+    color: white;
+}
+
+.gym-facility-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    gap: 15px;
+}
+
+.gym-facility-card {
+    position: relative;
+    height: 430px;
+    overflow: hidden;
+    color: white;
+    background: #283127;
+}
+
+.gym-facility-card:first-child {
+    height: 490px;
+}
+
+.gym-facility-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(8, 13, 8, .92), transparent 75%);
+}
+
+.gym-facility-card:hover .gym-facility-main-image {
+    transform: scale(1.07);
+}
+
+.gym-facility-overlay {
+    position: absolute;
+    z-index: 2;
+    right: 25px;
+    bottom: 27px;
+    left: 25px;
+}
+
+.gym-facility-overlay>span {
+    color: var(--lime);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.gym-facility-overlay h3 {
+    margin: 12px 0 7px;
+    font-size: 25px;
+    font-weight: 950;
+}
+
+.gym-facility-overlay p {
+    color: #d0d5cb;
+    font-size: 12px;
+}
+
+.gym-facility-overlay>svg {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    color: var(--lime);
+}
+
+/* =========================================
+   STATS
+========================================= */
+
+.gym-stats {
+    background: #e9ecdf;
+}
+
+.gym-stats-inner {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    align-items: center;
+    gap: 85px;
+}
+
+.gym-stats-heading h2 {
+    margin: 20px 0;
+    font-size: clamp(42px, 5vw, 66px);
+    line-height: .98;
+    font-weight: 950;
+    letter-spacing: -3px;
+}
+
+.gym-stats-heading h2 span {
+    color: #879f42;
+}
+
+.gym-stats-heading p {
+    max-width: 440px;
+    margin-bottom: 27px;
+    color: #737c70;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.gym-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.gym-stats-grid>div {
+    min-height: 160px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid rgba(16, 21, 16, .1);
+    background: #f8f8f2;
+    transition: .3s ease;
+}
+
+.gym-stats-grid>div:hover {
+    background: white;
+    transform: translateY(-5px);
+}
+
+.gym-stats-grid strong {
+    color: #849e3d;
+    font-size: 43px;
+    font-weight: 950;
+    letter-spacing: -2px;
+}
+
+.gym-stats-grid span {
+    margin-top: 10px;
+    color: #727b6e;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+/* =========================================
+   TESTIMONIALS
+========================================= */
+
+.gym-testimonials {
+    background: #f8f7f0;
+}
+
+.gym-testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.gym-testimonial-card {
+    padding: 32px;
+    border: 1px solid var(--dark-line);
+    background: white;
+    transition: .35s ease;
+}
+
+.gym-testimonial-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 20px 45px rgba(16, 21, 16, .07);
+}
+
+.gym-testimonial-stars {
+    display: flex;
+    gap: 5px;
+    color: #9dbb42;
+}
+
+.gym-testimonial-card>p {
+    min-height: 120px;
+    margin: 25px 0;
+    color: #657061;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.gym-testimonial-person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--dark-line);
+}
+
+.gym-testimonial-person>span {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    background: var(--lime);
+    font-weight: 950;
+}
+
+.gym-testimonial-person strong,
+.gym-testimonial-person small {
+    display: block;
+}
+
+.gym-testimonial-person strong {
+    font-size: 13px;
+}
+
+.gym-testimonial-person small {
+    margin-top: 5px;
+    color: #8b9485;
+    font-size: 10px;
+}
+
+/* =========================================
+   FINAL CTA
+========================================= */
+
+.gym-final-cta {
+    position: relative;
+    overflow: hidden;
+    color: white;
+    background:
+        radial-gradient(circle at 80% 40%, rgba(216, 255, 98, .12), transparent 30%),
+        #182119;
+}
+
+.gym-final-cta::after {
+    content: "GYMFIT";
+    position: absolute;
+    right: -20px;
+    bottom: -85px;
+    color: rgba(255, 255, 255, .025);
+    font-size: clamp(120px, 23vw, 320px);
+    font-weight: 1000;
+    letter-spacing: -20px;
+    pointer-events: none;
+}
+
+.gym-final-cta-inner {
+    position: relative;
+    z-index: 1;
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding-top: 65px;
+    padding-bottom: 65px;
+}
+
+.gym-final-cta h2 {
+    margin: 20px 0;
+    font-size: clamp(46px, 6vw, 78px);
+    line-height: .95;
+    font-weight: 950;
+    letter-spacing: -4px;
+}
+
+.gym-final-cta h2 span {
+    color: var(--lime);
+}
+
+.gym-final-cta p {
+    color: #a8b2a3;
+    font-size: 14px;
+}
+
+.gym-cta-circle {
+    flex-shrink: 0;
+    width: 175px;
+    height: 175px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-radius: 50%;
+    color: var(--ink);
+    background: var(--lime);
+    transition: .4s ease;
+}
+
+.gym-cta-circle:hover {
+    transform: scale(1.08) rotate(-7deg);
+    background: white;
+}
+
+.gym-cta-circle span {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.gym-cta-circle strong {
+    font-size: 14px;
+    font-weight: 950;
+}
+
+/* =========================================
+   CONTACT STRIP
+========================================= */
+
+.gym-contact-strip {
+    color: white;
+    background: #0c100c;
+}
+
+.gym-contact-strip-inner {
+    min-height: 115px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.gym-contact-strip-inner>div span,
+.gym-contact-strip-inner>div strong {
+    display: block;
+}
+
+.gym-contact-strip-inner>div span {
+    margin-bottom: 8px;
+    color: #9ca796;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.gym-contact-strip-inner>div strong {
+    font-size: 22px;
+    font-weight: 950;
+}
+
+.gym-contact-strip .gym-text-link {
+    color: var(--lime);
+}
+
+/* =========================================
+   ANIMATION SYSTEM
+========================================= */
+
+@keyframes gymPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(216, 255, 98, .5);
+    }
+
+    50% {
+        opacity: .65;
+        box-shadow: 0 0 0 9px rgba(216, 255, 98, 0);
+    }
+}
+
+@keyframes gymFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-13px);
+    }
+}
+
+@keyframes gymFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.gym-home .gym-hero-tag,
+.gym-home .gym-hero-proof {
+    animation: gymFadeUp .8s both;
+}
+
+.gym-home .gym-hero-proof {
+    animation-delay: .55s;
+}
+
+.gym-home .gym-reason-card,
+.gym-home .gym-program-card,
+.gym-home .gym-plan-card,
+.gym-home .gym-trainer-card,
+.gym-home .gym-testimonial-card {
+    animation: gymFadeUp .7s both;
+}
+
+.gym-home .gym-reason-card:nth-child(2),
+.gym-home .gym-program-card:nth-child(2),
+.gym-home .gym-plan-card:nth-child(2),
+.gym-home .gym-trainer-card:nth-child(2),
+.gym-home .gym-testimonial-card:nth-child(2) {
+    animation-delay: .08s;
+}
+
+.gym-home .gym-reason-card:nth-child(3),
+.gym-home .gym-program-card:nth-child(3),
+.gym-home .gym-plan-card:nth-child(3),
+.gym-home .gym-trainer-card:nth-child(3),
+.gym-home .gym-testimonial-card:nth-child(3) {
+    animation-delay: .16s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gym-home *,
+    .gym-home *::before,
+    .gym-home *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+    .gym-home .section-padding {
+        padding: 85px 0;
+    }
+
+    .gym-hero-grid {
+        gap: 40px;
+    }
+
+    .gym-hero h1 {
+        font-size: clamp(58px, 8vw, 85px);
+    }
+
+    .gym-intro-grid,
+    .gym-stats-inner {
+        gap: 50px;
+    }
+
+    .gym-plan-grid {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 25px;
+    }
+
+    .gym-reasons-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+    .gym-home .section-padding {
+        padding: 70px 0;
+    }
+
+    .gym-hero {
+        padding: 65px 0 100px;
+    }
+
+    .gym-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .gym-hero-content {
+        padding: 0;
+    }
+
+    .gym-hero h1 {
+        font-size: clamp(60px, 12vw, 90px);
+        letter-spacing: -4px;
+    }
+
+    .gym-hero-visual {
+        height: 480px;
+        margin-left: 35px;
+    }
+
+    .gym-hero-floating-card {
+        left: -35px;
+    }
+
+    .gym-intro-grid,
+    .gym-stats-inner {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .gym-intro-visual {
+        min-height: 450px;
+    }
+
+    .gym-program-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gym-facility-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .gym-facility-card,
+    .gym-facility-card:first-child {
+        height: 370px;
+    }
+
+    .gym-facility-card:first-child {
+        grid-column: span 2;
+    }
+
+    .gym-trainer-image {
+        height: 330px;
+    }
+
+    .gym-final-cta-inner {
+        min-height: 340px;
+    }
+}
+
+@media (max-width: 560px) {
+    .gym-home .section-padding {
+        padding: 58px 0;
+    }
+
+    .gym-home .gym-section-heading {
+        margin-bottom: 32px;
+    }
+
+    .gym-home .gym-section-heading h2 {
+        font-size: 39px;
+        letter-spacing: -2px;
+    }
+
+    .gym-home .gym-section-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .gym-hero {
+        padding-top: 50px;
+    }
+
+    .gym-hero h1 {
+        font-size: clamp(51px, 14vw, 70px);
+        letter-spacing: -3px;
+    }
+
+    .gym-hero-description {
+        font-size: 13px;
+    }
+
+    .gym-hero-buttons {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .gym-hero-buttons .gym-button {
+        width: 100%;
+    }
+
+    .gym-hero-visual {
+        height: 390px;
+        margin-left: 20px;
+    }
+
+    .gym-hero-image-frame {
+        right: 10px;
+        border-top-right-radius: 65px;
+    }
+
+    .gym-hero-floating-card {
+        left: -20px;
+        bottom: 30px;
+        padding: 13px;
+    }
+
+    .gym-hero-vertical-text {
+        right: -5px;
+    }
+
+    .gym-hero-bottom-inner {
+        min-height: 58px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 22px;
+    }
+
+    .gym-hero-bottom span {
+        font-size: 8px;
+    }
+
+    .gym-intro-visual {
+        min-height: 350px;
+    }
+
+    .gym-intro-visual>.gym-image-wrapper {
+        right: 25px;
+        bottom: 20px;
+    }
+
+    .gym-intro-badge {
+        width: 110px;
+        height: 110px;
+    }
+
+    .gym-intro-badge strong {
+        font-size: 32px;
+    }
+
+    .gym-intro-content h2 {
+        font-size: 43px;
+    }
+
+    .gym-reasons-grid,
+    .gym-program-grid,
+    .gym-plan-grid,
+    .gym-trainer-grid,
+    .gym-testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gym-reason-card {
+        min-height: 225px;
+    }
+
+    .gym-program-card {
+        min-height: 220px;
+    }
+
+    .gym-plan-card {
+        padding: 30px 25px;
+    }
+
+    .gym-plan-features {
+        min-height: auto;
+    }
+
+    .gym-trainer-image {
+        height: 390px;
+    }
+
+    .gym-facility-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gym-facility-card,
+    .gym-facility-card:first-child {
+        height: 350px;
+        grid-column: auto;
+    }
+
+    .gym-stats-grid {
+        gap: 10px;
+    }
+
+    .gym-stats-grid>div {
+        min-height: 125px;
+        padding: 17px;
+    }
+
+    .gym-stats-grid strong {
+        font-size: 35px;
+    }
+
+    .gym-testimonial-card>p {
+        min-height: auto;
+    }
+
+    .gym-final-cta-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .gym-final-cta h2 {
+        font-size: 54px;
+        letter-spacing: -3px;
+    }
+
+    .gym-cta-circle {
+        width: 145px;
+        height: 145px;
+    }
+
+    .gym-contact-strip-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 25px;
+        padding-bottom: 25px;
+    }
+}
+
+
+/* =========================================
+   GYMFIT HOMEPAGE THEME OVERRIDES
+   Keep this block at the END of home.css
+========================================= */
+
+.gym-home {
+    --lime: #c5ff35;
+    --lime-dark: #a8e51b;
+
+    --home-bg: #f4f5f0;
+    --home-surface: #ffffff;
+    --home-surface-alt: #e9ecdf;
+
+    --home-text: #171914;
+    --home-muted: #686d63;
+    --home-border: #e3e6dc;
+
+    --home-dark-bg: #10120f;
+    --home-dark-surface: #191c17;
+    --home-dark-text: #f4f5ef;
+    --home-dark-muted: #a4aa9a;
+    --home-dark-border: #30352b;
+
+    background: var(--home-bg);
+    color: var(--home-text);
+
+    transition:
+        background .3s ease,
+        color .3s ease;
+}
+
+/* DARK THEME TOKENS */
+
+.theme-scope[data-theme-scope="website"][data-theme="dark"] .gym-home {
+    --home-bg: #10120f;
+    --home-surface: #191c17;
+    --home-surface-alt: #20251d;
+
+    --home-text: #f4f5ef;
+    --home-muted: #a4aa9a;
+    --home-border: #30352b;
+}
+
+/* GENERAL TYPOGRAPHY */
+
+.gym-home .gym-eyebrow {
+    color: var(--home-muted);
+}
+
+.gym-home .gym-section-heading h2,
+.gym-home .gym-intro-content h2,
+.gym-home .gym-stats-heading h2 {
+    color: var(--home-text);
+}
+
+.gym-home .gym-section-heading p,
+.gym-home .gym-intro-content > p,
+.gym-home .gym-stats-heading p {
+    color: var(--home-muted);
+}
+
+.gym-home .gym-intro-content h2 span,
+.gym-home .gym-stats-heading h2 span {
+    color: var(--lime-dark);
+}
+
+.gym-home .gym-text-link {
+    color: var(--home-text);
+}
+
+.gym-home .gym-text-link:hover {
+    color: var(--lime-dark);
+}
+
+/* HERO */
+
+.gym-home .gym-hero {
+    background:
+        radial-gradient(
+            ellipse at 78% 40%,
+            rgba(197, 255, 53, .12),
+            transparent 37%
+        ),
+        var(--home-dark-bg);
+
+    color: var(--home-dark-text);
+}
+
+.gym-home .gym-hero h1 {
+    color: var(--home-dark-text);
+}
+
+.gym-home .gym-hero h1 span {
+    color: var(--lime);
+}
+
+.gym-home .gym-hero-description {
+    color: var(--home-dark-muted);
+}
+
+.gym-home .gym-hero-proof strong {
+    color: var(--home-dark-text);
+}
+
+.gym-home .gym-hero-proof small {
+    color: var(--home-dark-muted);
+}
+
+.gym-home .gym-button-outline {
+    color: var(--home-dark-text);
+    border-color: rgba(255, 255, 255, .3);
+}
+
+.gym-home .gym-button-outline:hover {
+    color: #151811;
+    background: var(--lime);
+}
+
+.gym-home .gym-hero-bottom {
+    border-color: rgba(255, 255, 255, .12);
+}
+
+.gym-home .gym-hero-bottom span {
+    color: var(--home-dark-muted);
+}
+
+/* INTRO */
+
+.gym-home .gym-intro {
+    background: var(--home-bg);
+}
+
+.gym-home .gym-intro-visual > .gym-image-wrapper {
+    box-shadow: 20px 20px 0 var(--home-surface-alt);
+}
+
+.gym-home .gym-intro-points div {
+    color: var(--home-text);
+}
+
+.gym-home .gym-intro-points svg {
+    color: var(--lime-dark);
+}
+
+/* REASONS */
+
+.gym-home .gym-reasons {
+    background: var(--home-surface-alt);
+}
+
+.gym-home .gym-reason-card {
+    background: var(--home-surface);
+    border-color: var(--home-border);
+    color: var(--home-text);
+}
+
+.gym-home .gym-reason-card:hover {
+    background: var(--home-bg);
+    border-color: var(--lime-dark);
+}
+
+.gym-home .gym-reason-card h3 {
+    color: var(--home-text);
+}
+
+.gym-home .gym-reason-card p {
+    color: var(--home-muted);
+}
+
+.gym-home .gym-card-number {
+    color: var(--home-muted);
+}
+
+/* PROGRAMS */
+
+.gym-home .gym-programs {
+    background: var(--home-bg);
+}
+
+.gym-home .gym-program-card {
+    color: var(--home-text);
+    background: var(--home-surface);
+    border-color: var(--home-border);
+}
+
+.gym-home .gym-program-card h3 {
+    color: inherit;
+}
+
+.gym-home .gym-program-card p {
+    color: var(--home-muted);
+}
+
+.gym-home .gym-program-card:hover {
+    color: var(--home-dark-text);
+    background: var(--home-dark-bg);
+    border-color: var(--home-dark-bg);
+}
+
+.gym-home .gym-program-card:hover h3 {
+    color: var(--home-dark-text);
+}
+
+.gym-home .gym-program-card:hover p {
+    color: var(--home-dark-muted);
+}
+
+/* MEMBERSHIP */
+
+.gym-home .gym-membership {
+    color: var(--home-dark-text);
+    background: var(--home-dark-bg);
+}
+
+.gym-home .gym-membership .gym-section-heading h2 {
+    color: var(--home-dark-text);
+}
+
+.gym-home .gym-membership .gym-section-heading p {
+    color: var(--home-dark-muted);
+}
+
+.gym-home .gym-plan-card {
+    background: var(--home-dark-surface);
+    border-color: var(--home-dark-border);
+}
+
+.gym-home .gym-plan-card.featured {
+    background: #20291a;
+    border-color: var(--lime);
+}
+
+.gym-home .gym-plan-name {
+    color: var(--lime);
+}
+
+.gym-home .gym-plan-description,
+.gym-home .gym-plan-price span {
+    color: var(--home-dark-muted);
+}
+
+.gym-home .gym-plan-price strong {
+    color: var(--home-dark-text);
+}
+
+.gym-home .gym-plan-features div {
+    color: var(--home-dark-text);
+}
+
+.gym-home .gym-plan-divider {
+    background: var(--home-dark-border);
+}
+
+.gym-home .gym-plan-button {
+    color: var(--home-dark-text);
+    border-color: var(--home-dark-border);
+}
+
+.gym-home .gym-plan-button:hover,
+.gym-home .gym-plan-button.primary {
+    color: #151811;
+    background: var(--lime);
+    border-color: var(--lime);
+}
+
+/* TRAINERS */
+
+.gym-home .gym-trainers {
+    background: var(--home-bg);
+}
+
+.gym-home .gym-trainer-info {
+    border-color: var(--home-border);
+}
+
+.gym-home .gym-trainer-info h3 {
+    color: var(--home-text);
+}
+
+.gym-home .gym-trainer-info p {
+    color: var(--home-muted);
+}
+
+.gym-home .gym-trainer-empty {
+    border-color: var(--home-border);
+}
+
+.gym-home .gym-trainer-empty p {
+    color: var(--home-muted);
+}
+
+/* FACILITIES */
+
+.gym-home .gym-facilities {
+    color: var(--home-dark-text);
+    background: var(--home-dark-bg);
+}
+
+.gym-home .gym-facilities .gym-section-heading h2 {
+    color: var(--home-dark-text);
+}
+
+.gym-home .gym-facilities .gym-section-heading p {
+    color: var(--home-dark-muted);
+}
+
+/* STATS */
+
+.gym-home .gym-stats {
+    background: var(--home-surface-alt);
+}
+
+.gym-home .gym-stats-grid > div {
+    background: var(--home-surface);
+    border-color: var(--home-border);
+}
+
+.gym-home .gym-stats-grid > div:hover {
+    background: var(--home-bg);
+}
+
+.gym-home .gym-stats-grid strong {
+    color: var(--lime-dark);
+}
+
+.gym-home .gym-stats-grid span {
+    color: var(--home-muted);
+}
+
+/* TESTIMONIALS */
+
+.gym-home .gym-testimonials {
+    background: var(--home-bg);
+}
+
+.gym-home .gym-testimonial-card {
+    color: var(--home-text);
+    background: var(--home-surface);
+    border-color: var(--home-border);
+}
+
+.gym-home .gym-testimonial-card:hover {
+    border-color: var(--lime-dark);
+}
+
+.gym-home .gym-testimonial-card > p {
+    color: var(--home-muted);
+}
+
+.gym-home .gym-testimonial-person {
+    border-color: var(--home-border);
+}
+
+.gym-home .gym-testimonial-person strong {
+    color: var(--home-text);
+}
+
+.gym-home .gym-testimonial-person small {
+    color: var(--home-muted);
+}
+
+.gym-home .gym-testimonial-stars {
+    color: var(--lime-dark);
+}
+
+/* FINAL CTA */
+
+.gym-home .gym-final-cta {
+    color: var(--home-dark-text);
+    background: var(--home-dark-bg);
+}
+
+.gym-home .gym-final-cta h2 {
+    color: var(--home-dark-text);
+}
+
+.gym-home .gym-final-cta p {
+    color: var(--home-dark-muted);
+}
+
+.gym-home .gym-cta-circle {
+    color: #151811;
+    background: var(--lime);
+}
+
+.gym-home .gym-cta-circle:hover {
+    background: var(--lime-dark);
+}
+
+/* CONTACT */
+
+.gym-home .gym-contact-strip {
+    color: var(--home-dark-text);
+    background: #0c100c;
+}
+
+.gym-home .gym-contact-strip-inner > div span {
+    color: var(--home-dark-muted);
+}
+
+.gym-home .gym-contact-strip .gym-text-link {
+    color: var(--lime);
+}
+
+/* IMAGE FALLBACK */
+
+.gym-home .gym-image-fallback {
+    color: var(--lime);
+    background: var(--home-dark-bg);
+}
+
+/* SMOOTH THEME TRANSITION */
+
+.gym-home .gym-reason-card,
+.gym-home .gym-program-card,
+.gym-home .gym-plan-card,
+.gym-home .gym-testimonial-card,
+.gym-home .gym-stats-grid > div,
+.gym-home .gym-intro,
+.gym-home .gym-reasons,
+.gym-home .gym-programs,
+.gym-home .gym-trainers,
+.gym-home .gym-stats,
+.gym-home .gym-testimonials {
+    transition:
+        background-color .3s ease,
+        color .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease,
+        transform .3s ease;
+}
+
+/* =========================================
+   HERO CONTINUOUS ANIMATION
+========================================= */
+
+@keyframes gymHeroContentFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes gymHeroVisualFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-11px) rotate(.35deg);
+    }
+}
+
+@keyframes gymHeroGlow {
+    0%, 100% {
+        opacity: .35;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: .75;
+        transform: scale(1.08);
+    }
+}
+
+.gym-home .gym-hero-content {
+    animation: gymHeroContentFloat 6s ease-in-out 1.2s infinite;
+}
+
+.gym-home .gym-hero-visual {
+    animation: gymHeroVisualFloat 7s ease-in-out 1.4s infinite;
+}
+
+.gym-home .gym-hero::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 12%;
+    right: 10%;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(197, 255, 53, .08);
+    filter: blur(75px);
+    pointer-events: none;
+    animation: gymHeroGlow 7s ease-in-out infinite;
+}
+
+.gym-home .gym-hero-floating-card {
+    animation: gymFloat 4s ease-in-out infinite;
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .gym-home .gym-hero-content,
+    .gym-home .gym-hero-visual,
+    .gym-home .gym-hero::after,
+    .gym-home .gym-hero-floating-card {
+        animation: none !important;
+    }
+}
+
+
+/* =========================================
+   PREMIUM HERO ANIMATIONS & FLOATING CARDS
+========================================= */
+
+.gym-hero-content h1 {
+    overflow: hidden;
+    will-change: clip-path, opacity;
+}
+
+.gym-hero-content h1 span {
+    display: inline-block;
+    color: var(--gym-accent);
+}
+
+.gym-hero-buttons .gym-button {
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+}
+
+.gym-hero-buttons .gym-button:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 35px rgba(197, 255, 53, 0.2);
+}
+
+.gym-hero-visual {
+    position: relative;
+    isolation: isolate;
+}
+
+.gym-hero-image-frame {
+    position: relative;
+    overflow: visible;
+    isolation: isolate;
+}
+
+.gym-hero-image-frame::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border: 1px solid rgba(197, 255, 53, 0.35);
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.gym-hero-image-frame::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 255, 255, 0.15),
+        transparent
+    );
+    transform: skewX(-18deg);
+    z-index: 4;
+    pointer-events: none;
+    animation: gymImageLightSweep 7s ease-in-out infinite;
+}
+
+@keyframes gymImageLightSweep {
+    0%, 55% { left: -100%; }
+    85%, 100% { left: 150%; }
+}
+
+/* Character image/video placeholder */
+
+.gym-hero-character-slot {
+    position: absolute;
+    z-index: 5;
+    width: 48%;
+    height: 70%;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.gym-character-placeholder {
+    width: 100%;
+    min-height: 130px;
+    padding: 20px;
+    border: 1px dashed rgba(197, 255, 53, 0.65);
+    border-radius: 18px 18px 0 0;
+    background: rgba(15, 18, 12, 0.65);
+    backdrop-filter: blur(8px);
+    color: #f4f5ef;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.gym-character-placeholder svg {
+    color: #c5ff35;
+}
+
+.gym-character-placeholder span {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.gym-character-placeholder small {
+    font-size: 10px;
+    color: #c3c8b9;
+}
+
+/* Floating cards */
+
+.gym-hero-info-card {
+    position: absolute;
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 19px;
+    border: 1px solid rgba(197, 255, 53, 0.35);
+    border-radius: 15px;
+    background: rgba(20, 24, 17, 0.94);
+    color: #f4f5ef;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(14px);
+}
+
+.gym-info-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    color: #10120f;
+    background: #c5ff35;
+    flex-shrink: 0;
+}
+
+.gym-hero-info-card strong {
+    display: block;
+    font-size: 21px;
+    line-height: 1.1;
+    font-weight: 900;
+    color: #c5ff35;
+}
+
+.gym-hero-info-card small {
+    display: block;
+    margin-top: 5px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #d0d4c9;
+}
+
+.gym-float-strength {
+    top: 17%;
+    left: -13%;
+}
+
+.gym-float-consistency {
+    right: -10%;
+    bottom: 22%;
+}
+
+.gym-hero-mini-label {
+    position: absolute;
+    z-index: 7;
+    top: 5%;
+    right: -7%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 15px;
+    border-radius: 30px;
+    color: #10120f;
+    background: #c5ff35;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.gym-hero-mini-label svg {
+    flex-shrink: 0;
+}
+
+.gym-float-progress {
+    z-index: 8;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 800px) {
+    .gym-hero-info-card {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .gym-info-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .gym-hero-info-card strong {
+        font-size: 16px;
+    }
+
+    .gym-hero-info-card small {
+        font-size: 8px;
+    }
+
+    .gym-float-strength {
+        left: -3%;
+        top: 10%;
+    }
+
+    .gym-float-consistency {
+        right: -2%;
+        bottom: 18%;
+    }
+
+    .gym-hero-mini-label {
+        right: 0;
+        top: 2%;
+        font-size: 8px;
+    }
+
+    .gym-hero-character-slot {
+        width: 55%;
+        height: 65%;
+    }
+}
+
+@media (max-width: 480px) {
+    .gym-hero-info-card {
+        padding: 8px 10px;
+    }
+
+    .gym-hero-mini-label {
+        padding: 8px 10px;
+    }
+
+    .gym-character-placeholder {
+        min-height: 90px;
+        padding: 10px;
+    }
+
+    .gym-character-placeholder span {
+        font-size: 8px;
+    }
+
+    .gym-character-placeholder small {
+        font-size: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gym-hero-image-frame::before {
+        animation: none;
+    }
+}
+
+
+/* RIGHT HERO IMAGE FIX */
+
+.gym-hero-visual {
+    position: relative;
+    min-width: 0;
+    isolation: isolate;
+}
+
+.gym-hero-image-frame {
+    position: relative;
+    width: 100%;
+    min-height: 560px;
+    overflow: hidden;
+    border-radius: 24px;
+    isolation: isolate;
+}
+
+.gym-hero-image-wrapper {
+    position: absolute !important;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.gym-hero-image-wrapper img {
+    object-fit: cover;
+    object-position: center;
+}
+
+.gym-hero-main-image {
+    object-fit: cover;
+    object-position: center;
+}
+
+.gym-image-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* BOY CHARACTER */
+
+.gym-hero-character-slot {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 72%;
+    height: 88%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    pointer-events: none;
+}
+
+.gym-character-animation {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.gym-character-image {
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.3));
+}
+
+/* FLOATING ELEMENTS ABOVE IMAGE */
+
+.gym-hero-floating-card,
+.gym-hero-info-card,
+.gym-hero-mini-label {
+    z-index: 8;
+}
+
+@media (max-width: 800px) {
+    .gym-hero-image-frame {
+        min-height: 430px;
+    }
+
+    .gym-hero-character-slot {
+        width: 78%;
+        height: 85%;
+    }
+}
+
+@media (max-width: 480px) {
+    .gym-hero-image-frame {
+        min-height: 350px;
+    }
+}
+

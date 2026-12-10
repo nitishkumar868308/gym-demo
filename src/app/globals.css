@@ -1,26 +1,193 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  font-family: Arial, Helvetica, sans-serif;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f4f5f2;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.theme-scope {
+  --background: #f4f5f2;
+  --surface: #ffffff;
+  --surface-secondary: #eceee9;
+  --foreground: #171a19;
+  --foreground-secondary: #555d57;
+  --muted: #7b837c;
+  --border: #dfe3dc;
+  --input-background: #ffffff;
+  --accent: #c6ff42;
+  --accent-foreground: #171a19;
+  --danger: #dc4545;
+  --success: #16834b;
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+.theme-scope[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #101211;
+  --surface: #191d1b;
+  --surface-secondary: #232825;
+  --foreground: #f5f7f3;
+  --foreground-secondary: #c0c8c0;
+  --muted: #89938b;
+  --border: #303832;
+  --input-background: #202622;
+  --accent: #c6ff42;
+  --accent-foreground: #171a19;
+  --danger: #ff6b6b;
+  --success: #50d994;
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.theme-bg {
+  background-color: var(--background);
+}
+
+.theme-surface {
+  background-color: var(--surface);
+}
+
+.theme-surface-secondary {
+  background-color: var(--surface-secondary);
+}
+
+.theme-text {
+  color: var(--foreground);
+}
+
+.theme-text-secondary {
+  color: var(--foreground-secondary);
+}
+
+.theme-muted {
+  color: var(--muted);
+}
+
+.theme-border {
+  border-color: var(--border);
+}
+
+.theme-input {
+  background-color: var(--input-background);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+
+.theme-input::placeholder {
+  color: var(--muted);
+}
+
+.theme-accent {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.theme-card {
+  background-color: var(--surface);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.theme-scope a:focus-visible,
+.theme-scope button:focus-visible,
+.theme-scope input:focus-visible,
+.theme-scope select:focus-visible,
+.theme-scope textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #c6ff42;
+  color: #171a19;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* GYMFIT ADMIN CRM */
+
+[data-admin-theme] {
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+[data-admin-theme] input,
+[data-admin-theme] textarea,
+[data-admin-theme] select {
+    color: var(--admin-text);
+}
+
+[data-admin-theme] input::placeholder,
+[data-admin-theme] textarea::placeholder {
+    color: var(--admin-muted);
+    opacity: 0.75;
+}
+
+[data-admin-theme] select option {
+    background: var(--admin-card);
+    color: var(--admin-text);
+}
+
+[data-admin-theme] button:focus-visible,
+[data-admin-theme] a:focus-visible,
+[data-admin-theme] input:focus-visible,
+[data-admin-theme] textarea:focus-visible,
+[data-admin-theme] select:focus-visible {
+    outline: 2px solid var(--admin-blue);
+    outline-offset: 2px;
+}
+
+[data-admin-theme] ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+[data-admin-theme] ::-webkit-scrollbar-thumb {
+    background: var(--admin-muted);
+    border-radius: 20px;
+    opacity: 0.5;
+}
+
+[data-admin-theme] ::-webkit-scrollbar-track {
+    background: var(--admin-bg);
 }

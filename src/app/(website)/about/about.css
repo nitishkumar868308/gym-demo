@@ -1,0 +1,991 @@
+
+/* =========================================
+   ABOUT PAGE
+========================================= */
+
+.gym-about-page {
+    overflow: hidden;
+    background: var(--gym-bg);
+    color: var(--gym-text);
+}
+
+.gym-about-page h1,
+.gym-about-page h2,
+.gym-about-page h3,
+.gym-about-page p {
+    margin-top: 0;
+}
+
+.about-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gym-accent);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.7px;
+}
+
+/* HERO */
+
+.about-hero {
+    padding: 85px 0 95px;
+    background: var(--gym-bg);
+}
+
+.about-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.95fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.about-hero-content h1 {
+    margin: 25px 0;
+    font-size: clamp(58px, 7vw, 92px);
+    font-weight: 950;
+    line-height: 0.92;
+    letter-spacing: -5px;
+}
+
+.about-hero-content h1 span,
+.about-story-content h2 span,
+.about-section-heading h2 span,
+.about-journey-content h2 span,
+.about-final-inner h2 span {
+    color: var(--gym-accent);
+}
+
+.about-hero-content > p {
+    max-width: 475px;
+    color: var(--gym-muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.about-hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.about-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--gym-text);
+    font-size: 11px;
+    font-weight: 850;
+    text-decoration: none;
+    transition: color 0.25s ease, gap 0.25s ease;
+}
+
+.about-text-link:hover {
+    gap: 14px;
+    color: var(--gym-accent);
+}
+
+.about-hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 48px;
+    padding-top: 23px;
+    border-top: 1px solid var(--gym-border);
+}
+
+.about-hero-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.about-hero-stats strong {
+    color: var(--gym-accent);
+    font-size: 24px;
+    font-weight: 950;
+}
+
+.about-hero-stats span {
+    color: var(--gym-muted);
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: 0.9px;
+}
+
+.about-hero-visual {
+    position: relative;
+    min-width: 0;
+}
+
+.about-hero-image {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 550px;
+    overflow: hidden;
+    border: 1px solid var(--gym-border);
+    border-radius: 20px;
+}
+
+.about-hero-photo,
+.about-story-photo,
+.about-facility-photo,
+.about-journey-photo {
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.about-hero-visual:hover .about-hero-photo {
+    transform: scale(1.045);
+}
+
+.about-hero-floating-card {
+    position: absolute;
+    z-index: 2;
+    left: -35px;
+    bottom: 55px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px 20px;
+    border: 1px solid rgba(197, 255, 53, 0.35);
+    border-radius: 13px;
+    background: var(--gym-surface);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.24);
+}
+
+.about-hero-floating-card > span {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--gym-accent);
+    color: #10120f;
+}
+
+.about-hero-floating-card strong,
+.about-hero-floating-card small {
+    display: block;
+}
+
+.about-hero-floating-card strong {
+    font-size: 10px;
+    font-weight: 950;
+}
+
+.about-hero-floating-card small {
+    margin-top: 5px;
+    color: var(--gym-muted);
+    font-size: 8px;
+    letter-spacing: 0.8px;
+}
+
+.about-hero-image-caption {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    background: rgba(12, 14, 11, 0.78);
+    color: #fff;
+    backdrop-filter: blur(12px);
+}
+
+.about-hero-image-caption span {
+    color: var(--gym-accent);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.about-hero-image-caption strong {
+    font-size: 11px;
+    font-weight: 950;
+}
+
+/* STORY */
+
+.about-story-section {
+    padding: 105px 0;
+    background: var(--gym-surface);
+}
+
+.about-story-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1fr;
+    align-items: center;
+    gap: 75px;
+}
+
+.about-story-visual {
+    position: relative;
+    height: 520px;
+    overflow: visible;
+}
+
+.about-story-image {
+    position: absolute !important;
+    inset: 0 35px 30px 0;
+    width: auto;
+    height: auto;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.about-story-visual:hover .about-story-photo {
+    transform: scale(1.05);
+}
+
+.about-story-image-label {
+    position: absolute;
+    z-index: 2;
+    left: -20px;
+    bottom: 70px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 17px 22px;
+    border: 1px solid rgba(197, 255, 53, 0.4);
+    border-radius: 10px;
+    background: var(--gym-accent);
+    color: #10120f;
+}
+
+.about-story-image-label span {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.about-story-image-label strong {
+    font-size: 18px;
+    font-weight: 950;
+}
+
+.about-story-number {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 18px 22px;
+    border: 1px solid var(--gym-border);
+    border-radius: 10px;
+    background: var(--gym-bg);
+}
+
+.about-story-number span {
+    color: var(--gym-accent);
+    font-size: 20px;
+    font-weight: 950;
+}
+
+.about-story-number strong {
+    color: var(--gym-muted);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.about-story-content h2 {
+    margin: 20px 0;
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 950;
+    line-height: 0.98;
+    letter-spacing: -2.5px;
+}
+
+.about-story-content > p {
+    max-width: 490px;
+    margin-bottom: 15px;
+    color: var(--gym-muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.about-story-points {
+    display: grid;
+    gap: 14px;
+    margin: 25px 0;
+}
+
+.about-story-points div {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--gym-text);
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.about-story-points svg {
+    flex-shrink: 0;
+    color: var(--gym-accent);
+}
+
+.about-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--gym-text);
+    font-size: 11px;
+    font-weight: 900;
+    text-decoration: none;
+    transition: color 0.25s ease, gap 0.25s ease;
+}
+
+.about-inline-link svg {
+    color: var(--gym-accent);
+}
+
+.about-inline-link:hover {
+    gap: 14px;
+    color: var(--gym-accent);
+}
+
+/* SECTION HEADING */
+
+.about-section-heading {
+    max-width: 650px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.about-section-heading h2 {
+    margin: 20px 0 0;
+    font-size: clamp(45px, 5.5vw, 70px);
+    font-weight: 950;
+    line-height: 0.96;
+    letter-spacing: -3px;
+}
+
+.about-section-heading > p {
+    max-width: 450px;
+    margin: 20px auto 0;
+    color: var(--gym-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* MISSION */
+
+.about-mission-section {
+    padding: 105px 0;
+    background: var(--gym-bg);
+}
+
+.about-mission-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.about-mission-card {
+    position: relative;
+    min-height: 360px;
+    padding: 38px;
+    overflow: hidden;
+    border: 1px solid var(--gym-border);
+    border-radius: 17px;
+    background: var(--gym-surface);
+}
+
+.about-mission-primary {
+    border-color: rgba(197, 255, 53, 0.4);
+    background: #171e10;
+    color: #f4f5ef;
+}
+
+.about-mission-icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 30px;
+    border-radius: 13px;
+    background: rgba(197, 255, 53, 0.13);
+    color: var(--gym-accent);
+}
+
+.about-mission-label {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--gym-accent);
+    font-size: 9px;
+    font-weight: 950;
+    letter-spacing: 1.6px;
+}
+
+.about-mission-card h3 {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 17px;
+    color: var(--gym-text);
+    font-size: clamp(27px, 3vw, 38px);
+    font-weight: 950;
+    line-height: 1.03;
+    letter-spacing: -1px;
+}
+
+.about-mission-primary h3 {
+    color: #f4f5ef;
+}
+
+.about-mission-card h3 span {
+    color: var(--gym-accent);
+}
+
+.about-mission-card > p {
+    position: relative;
+    z-index: 1;
+    max-width: 450px;
+    margin-bottom: 0;
+    color: var(--gym-muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.about-mission-primary > p {
+    color: #b9c0ae;
+}
+
+.about-mission-watermark {
+    position: absolute;
+    right: 15px;
+    bottom: -40px;
+    color: rgba(197, 255, 53, 0.07);
+    font-size: 180px;
+    font-weight: 950;
+    line-height: 1;
+}
+
+/* VALUES */
+
+.about-values-section {
+    padding: 100px 0;
+    background: var(--gym-surface);
+}
+
+.about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.about-value-card {
+    padding: 26px 22px;
+    border: 1px solid var(--gym-border);
+    border-radius: 14px;
+    background: var(--gym-bg);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.about-value-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gym-accent);
+}
+
+.about-value-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.about-value-icon {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: rgba(197, 255, 53, 0.12);
+    color: var(--gym-accent);
+}
+
+.about-value-number {
+    color: var(--gym-muted);
+    font-size: 12px;
+    font-weight: 950;
+}
+
+.about-value-card h3 {
+    min-height: 38px;
+    margin-bottom: 12px;
+    color: var(--gym-text);
+    font-size: 11px;
+    font-weight: 950;
+    line-height: 1.5;
+}
+
+.about-value-card p {
+    margin-bottom: 0;
+    color: var(--gym-muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* FACILITIES */
+
+.about-facilities-section {
+    padding: 105px 0;
+    background: var(--gym-bg);
+}
+
+.about-facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.about-facility-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--gym-border);
+    border-radius: 15px;
+    background: var(--gym-surface);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.about-facility-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gym-accent);
+}
+
+.about-facility-image {
+    position: relative;
+    height: 245px;
+    overflow: hidden;
+    background: var(--gym-surface);
+}
+
+.about-facility-image-wrapper {
+    position: absolute !important;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.about-facility-card:hover .about-facility-photo {
+    transform: scale(1.06);
+}
+
+.about-facility-image::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), transparent 55%, rgba(0, 0, 0, 0.28));
+    content: "";
+    pointer-events: none;
+}
+
+.about-facility-image > span {
+    position: absolute;
+    z-index: 2;
+    top: 15px;
+    left: 16px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 950;
+}
+
+.about-facility-content {
+    padding: 23px 21px;
+}
+
+.about-facility-content h3 {
+    margin-bottom: 10px;
+    color: var(--gym-text);
+    font-size: 13px;
+    font-weight: 950;
+}
+
+.about-facility-content p {
+    margin-bottom: 0;
+    color: var(--gym-muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.about-facilities-link-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 35px;
+}
+
+/* JOURNEY */
+
+.about-journey-section {
+    padding: 105px 0;
+    background: var(--gym-surface);
+}
+
+.about-journey-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.95fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.about-journey-content h2 {
+    margin: 20px 0;
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 950;
+    line-height: 0.98;
+    letter-spacing: -2.5px;
+}
+
+.about-journey-content > p {
+    max-width: 465px;
+    color: var(--gym-muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.about-journey-steps {
+    display: grid;
+    gap: 24px;
+    margin: 30px 0;
+}
+
+.about-journey-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.about-journey-step > span {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    border: 1px solid rgba(197, 255, 53, 0.4);
+    border-radius: 9px;
+    background: rgba(197, 255, 53, 0.1);
+    color: var(--gym-accent);
+    font-size: 11px;
+    font-weight: 950;
+}
+
+.about-journey-step h3 {
+    margin-bottom: 6px;
+    color: var(--gym-text);
+    font-size: 11px;
+    font-weight: 950;
+}
+
+.about-journey-step p {
+    max-width: 390px;
+    margin-bottom: 0;
+    color: var(--gym-muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.about-journey-visual {
+    position: relative;
+    height: 520px;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.about-journey-image {
+    position: absolute !important;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.about-journey-visual:hover .about-journey-photo {
+    transform: scale(1.05);
+}
+
+.about-journey-image-caption {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 65px 28px 28px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+    color: white;
+}
+
+.about-journey-image-caption span {
+    color: var(--gym-accent);
+    font-size: 10px;
+    font-weight: 950;
+    letter-spacing: 1.6px;
+}
+
+.about-journey-image-caption strong {
+    font-size: 25px;
+    font-weight: 950;
+}
+
+/* FINAL CTA */
+
+.about-final-cta {
+    padding: 90px 0;
+    overflow: hidden;
+    background: #151a11;
+    color: #f4f5ef;
+}
+
+.about-final-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.about-final-inner h2 {
+    margin: 20px 0;
+    font-size: clamp(54px, 6vw, 82px);
+    font-weight: 950;
+    line-height: 0.95;
+    letter-spacing: -3px;
+}
+
+.about-final-inner p {
+    margin-bottom: 28px;
+    color: #b9c0ae;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.about-final-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.about-final-actions .about-text-link {
+    color: #f4f5ef;
+}
+
+.about-final-icon {
+    color: rgba(197, 255, 53, 0.2);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .about-values-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-hero-grid,
+    .about-story-grid,
+    .about-journey-grid {
+        gap: 40px;
+    }
+}
+
+@media (max-width: 800px) {
+    .about-hero {
+        padding: 65px 0 75px;
+    }
+
+    .about-hero-grid,
+    .about-story-grid,
+    .about-journey-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .about-hero-content h1 {
+        font-size: clamp(60px, 11vw, 85px);
+        letter-spacing: -3px;
+    }
+
+    .about-hero-image {
+        height: 450px;
+    }
+
+    .about-hero-floating-card {
+        left: 15px;
+    }
+
+    .about-story-visual {
+        height: 460px;
+    }
+
+    .about-story-image {
+        inset: 0 25px 25px 0;
+    }
+
+    .about-story-image-label {
+        left: -8px;
+    }
+
+    .about-mission-section,
+    .about-values-section,
+    .about-facilities-section,
+    .about-journey-section,
+    .about-story-section {
+        padding: 75px 0;
+    }
+
+    .about-journey-visual {
+        height: 440px;
+    }
+
+    .about-facility-image {
+        height: 210px;
+    }
+}
+
+@media (max-width: 560px) {
+    .about-hero {
+        padding: 50px 0 65px;
+    }
+
+    .about-hero-content h1 {
+        font-size: 55px;
+        letter-spacing: -2.5px;
+    }
+
+    .about-hero-content > p {
+        font-size: 13px;
+    }
+
+    .about-hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .about-hero-stats {
+        gap: 18px;
+    }
+
+    .about-hero-stats strong {
+        font-size: 21px;
+    }
+
+    .about-hero-stats span {
+        font-size: 7px;
+    }
+
+    .about-hero-image {
+        height: 350px;
+    }
+
+    .about-hero-floating-card {
+        bottom: 18px;
+        padding: 12px;
+    }
+
+    .about-hero-image-caption {
+        right: 12px;
+        bottom: 12px;
+        padding: 10px 12px;
+    }
+
+    .about-story-visual {
+        height: 360px;
+    }
+
+    .about-story-content h2,
+    .about-journey-content h2 {
+        font-size: 43px;
+    }
+
+    .about-story-image-label {
+        bottom: 55px;
+        padding: 13px 16px;
+    }
+
+    .about-story-image-label strong {
+        font-size: 15px;
+    }
+
+    .about-story-number {
+        padding: 13px 15px;
+    }
+
+    .about-section-heading h2 {
+        font-size: 43px;
+        letter-spacing: -2px;
+    }
+
+    .about-mission-grid,
+    .about-values-grid,
+    .about-facilities-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .about-mission-card {
+        min-height: 330px;
+        padding: 27px;
+    }
+
+    .about-mission-card h3 {
+        font-size: 32px;
+    }
+
+    .about-value-card h3 {
+        min-height: auto;
+    }
+
+    .about-facility-image {
+        height: 230px;
+    }
+
+    .about-journey-visual {
+        height: 350px;
+    }
+
+    .about-journey-image-caption strong {
+        font-size: 21px;
+    }
+
+    .about-final-cta {
+        padding: 70px 0;
+    }
+
+    .about-final-inner {
+        display: block;
+    }
+
+    .about-final-inner h2 {
+        font-size: 54px;
+    }
+
+    .about-final-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .about-final-icon {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-hero-floating-card,
+    .about-final-icon {
+        animation: none !important;
+    }
+
+    .about-value-card,
+    .about-facility-card,
+    .about-hero-photo,
+    .about-story-photo,
+    .about-facility-photo,
+    .about-journey-photo {
+        transition: none !important;
+    }
+}

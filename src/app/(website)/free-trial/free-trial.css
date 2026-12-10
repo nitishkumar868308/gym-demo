@@ -1,0 +1,511 @@
+.gym-trial-page {
+    overflow: hidden;
+    background: var(--gym-bg);
+    color: var(--gym-text);
+}
+
+.trial-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gym-accent);
+    font-size: 10px;
+    font-weight: 950;
+    letter-spacing: 1.5px;
+}
+
+.trial-hero {
+    padding: 85px 0 95px;
+}
+
+.trial-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.95fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.trial-hero-content h1 {
+    margin: 24px 0;
+    font-size: clamp(60px, 7.5vw, 94px);
+    font-weight: 950;
+    line-height: 0.91;
+    letter-spacing: -5px;
+}
+
+.trial-hero-content h1 span,
+.trial-section-heading h2 span,
+.trial-booking-content h2 span,
+.trial-final-cta h2 span {
+    color: var(--gym-accent);
+}
+
+.trial-hero-content>p,
+.trial-booking-content>p {
+    max-width: 470px;
+    color: var(--gym-muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.trial-hero-points {
+    display: grid;
+    gap: 13px;
+    margin: 28px 0;
+}
+
+.trial-hero-points div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gym-text);
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.trial-hero-points svg {
+    color: var(--gym-accent);
+}
+
+.trial-hero-visual {
+    position: relative;
+    min-width: 0;
+}
+
+.trial-hero-image {
+    min-height: 545px;
+    border: 1px solid var(--gym-border);
+    border-radius: 18px;
+    background:
+        linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.2)),
+        url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=90") center / cover no-repeat;
+}
+
+.trial-floating-card {
+    position: absolute;
+    bottom: 50px;
+    left: -35px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px 20px;
+    border: 1px solid rgba(197, 255, 53, 0.35);
+    border-radius: 12px;
+    background: var(--gym-surface);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.trial-floating-card>span {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 10px;
+    background: var(--gym-accent);
+    color: #10120f;
+}
+
+.trial-floating-card strong,
+.trial-floating-card small {
+    display: block;
+}
+
+.trial-floating-card strong {
+    font-size: 10px;
+    font-weight: 950;
+}
+
+.trial-floating-card small {
+    margin-top: 5px;
+    color: var(--gym-muted);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.trial-benefits-section {
+    padding: 90px 0;
+    background: var(--gym-surface);
+}
+
+.trial-section-heading {
+    max-width: 620px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.trial-section-heading h2,
+.trial-booking-content h2 {
+    margin: 18px 0;
+    font-size: clamp(43px, 5.5vw, 66px);
+    font-weight: 950;
+    line-height: 0.96;
+    letter-spacing: -3px;
+}
+
+.trial-section-heading p {
+    max-width: 450px;
+    margin: 0 auto;
+    color: var(--gym-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.trial-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.trial-benefit-card {
+    display: flex;
+    min-height: 205px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 23px;
+    border: 1px solid var(--gym-border);
+    border-radius: 12px;
+    background: var(--gym-bg);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.trial-benefit-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gym-accent);
+}
+
+.trial-benefit-number {
+    color: var(--gym-muted);
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.trial-benefit-card>svg {
+    color: var(--gym-accent);
+}
+
+.trial-benefit-card>strong {
+    color: var(--gym-text);
+    font-size: 12px;
+    font-weight: 850;
+    line-height: 1.6;
+}
+
+.trial-booking-section {
+    padding: 105px 0;
+    scroll-margin-top: 90px;
+}
+
+.trial-booking-grid {
+    display: grid;
+    grid-template-columns: 0.78fr 1.22fr;
+    align-items: start;
+    gap: 60px;
+}
+
+.trial-booking-content {
+    padding-top: 25px;
+}
+
+.trial-booking-perks {
+    display: grid;
+    gap: 22px;
+    margin: 35px 0;
+}
+
+.trial-booking-perks>div {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.trial-booking-perks>div>svg {
+    flex-shrink: 0;
+    color: var(--gym-accent);
+}
+
+.trial-booking-perks strong,
+.trial-booking-perks small {
+    display: block;
+}
+
+.trial-booking-perks strong {
+    color: var(--gym-text);
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.trial-booking-perks small {
+    margin-top: 5px;
+    color: var(--gym-muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.trial-booking-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 440px;
+    padding: 15px;
+    border: 1px solid var(--gym-border);
+    border-radius: 9px;
+    color: var(--gym-muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.trial-booking-note svg {
+    flex-shrink: 0;
+    color: var(--gym-accent);
+}
+
+.trial-form-card {
+    min-width: 0;
+    padding: 30px;
+    border: 1px solid var(--gym-border);
+    border-radius: 16px;
+    background: var(--gym-surface);
+}
+
+.trial-form-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--gym-border);
+}
+
+.trial-form-heading>div>span {
+    color: var(--gym-accent);
+    font-size: 8px;
+    font-weight: 950;
+    letter-spacing: 1.5px;
+}
+
+.trial-form-heading h3 {
+    margin: 8px 0 0;
+    color: var(--gym-text);
+    font-size: 25px;
+    font-weight: 950;
+}
+
+.trial-form-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: rgba(197, 255, 53, 0.12);
+    color: var(--gym-accent);
+}
+
+.trial-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.trial-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+.trial-field label {
+    color: var(--gym-text);
+    font-size: 10px;
+    font-weight: 850;
+}
+
+.trial-field input,
+.trial-field select,
+.trial-field textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--gym-border);
+    border-radius: 8px;
+    outline: 0;
+    background: var(--gym-bg);
+    color: var(--gym-text);
+    font-family: inherit;
+    font-size: 11px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trial-field input,
+.trial-field select {
+    height: 46px;
+    padding: 0 12px;
+}
+
+.trial-field textarea {
+    min-height: 105px;
+    padding: 12px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.trial-field input:focus,
+.trial-field select:focus,
+.trial-field textarea:focus {
+    border-color: var(--gym-accent);
+    box-shadow: 0 0 0 3px rgba(197, 255, 53, 0.1);
+}
+
+.trial-field input::placeholder,
+.trial-field textarea::placeholder {
+    color: var(--gym-muted);
+    opacity: 0.75;
+}
+
+.trial-field .has-error {
+    border-color: #e05b5b;
+}
+
+.trial-field>small {
+    color: #e05b5b;
+    font-size: 9px;
+}
+
+.trial-character-count {
+    align-self: flex-end;
+    color: var(--gym-muted);
+    font-size: 9px;
+}
+
+.trial-submit {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 7px;
+    border: 0;
+    cursor: pointer;
+}
+
+.trial-submit:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.trial-final-cta {
+    padding: 80px 0;
+    background: #151a11;
+    color: #f4f5ef;
+    text-align: center;
+}
+
+.trial-final-cta>.gym-container>svg {
+    margin: 0 auto 18px;
+    color: var(--gym-accent);
+}
+
+.trial-final-cta h2 {
+    margin: 0 0 15px;
+    font-size: clamp(48px, 6vw, 76px);
+    font-weight: 950;
+    line-height: 0.95;
+    letter-spacing: -3px;
+}
+
+.trial-final-cta p {
+    margin: 0;
+    color: #b9c0ae;
+    font-size: 12px;
+}
+
+@media (max-width: 1000px) {
+
+    .trial-hero-grid,
+    .trial-booking-grid {
+        gap: 35px;
+    }
+
+    .trial-benefits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .trial-hero {
+        padding: 65px 0 75px;
+    }
+
+    .trial-hero-grid,
+    .trial-booking-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .trial-hero-content h1 {
+        font-size: clamp(58px, 11vw, 82px);
+    }
+
+    .trial-hero-image {
+        min-height: 430px;
+    }
+
+    .trial-floating-card {
+        left: 15px;
+    }
+
+    .trial-benefits-section,
+    .trial-booking-section {
+        padding: 75px 0;
+    }
+}
+
+@media (max-width: 560px) {
+    .trial-hero-content h1 {
+        font-size: 55px;
+        letter-spacing: -3px;
+    }
+
+    .trial-hero-image {
+        min-height: 340px;
+    }
+
+    .trial-benefits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .trial-benefit-card {
+        min-height: 155px;
+    }
+
+    .trial-section-heading h2,
+    .trial-booking-content h2 {
+        font-size: 43px;
+    }
+
+    .trial-form-card {
+        padding: 22px 16px;
+    }
+
+    .trial-form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .trial-form-heading h3 {
+        font-size: 21px;
+    }
+
+    .trial-final-cta {
+        padding: 65px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .trial-floating-card {
+        animation: none !important;
+    }
+
+    .trial-benefit-card {
+        transition: none !important;
+    }
+}
